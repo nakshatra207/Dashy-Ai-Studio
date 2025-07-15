@@ -1,0 +1,895 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Satoshi:wght@300;400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Premium Analytics Dashboard - Rivaling PowerBI & Tableau */
+
+@layer base {
+  :root {
+    /* Premium Dark Theme - Deep Space Aesthetic */
+    --background: 219 25% 4%;
+    --foreground: 220 13% 97%;
+
+    --card: 219 20% 6%;
+    --card-foreground: 220 13% 97%;
+
+    --popover: 219 20% 6%;
+    --popover-foreground: 220 13% 97%;
+
+    --primary: 266 100% 70%;
+    --primary-foreground: 220 13% 97%;
+
+    --secondary: 219 15% 12%;
+    --secondary-foreground: 220 13% 97%;
+
+    --muted: 219 15% 8%;
+    --muted-foreground: 219 10% 65%;
+
+    --accent: 266 85% 65%;
+    --accent-foreground: 220 13% 97%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 220 13% 97%;
+
+    --border: 219 15% 12%;
+    --input: 219 15% 12%;
+    --ring: 266 100% 70%;
+
+    --radius: 0.75rem;
+
+    /* Ultra-Premium Dashboard Design System */
+    --dashboard-bg: 219 25% 4%;
+    --dashboard-panel: 219 20% 6%;
+    --dashboard-card: 219 18% 8%;
+    --dashboard-accent: 266 100% 70%;
+    --dashboard-accent-light: 266 85% 80%;
+    --dashboard-accent-glow: 266 100% 70% / 0.4;
+    --dashboard-success: 142 76% 55%;
+    --dashboard-warning: 45 93% 65%;
+    --dashboard-info: 199 89% 60%;
+    --dashboard-error: 0 84% 65%;
+    --dashboard-text-primary: 220 13% 97%;
+    --dashboard-text-secondary: 219 10% 75%;
+    --dashboard-text-muted: 219 8% 55%;
+    --dashboard-border: 219 15% 15%;
+    --dashboard-shadow: 219 25% 2% / 0.6;
+
+    /* Premium Chart Color Palette */
+    --chart-1: 266 100% 70%;   /* Electric Purple */
+    --chart-2: 199 89% 60%;    /* Vibrant Blue */
+    --chart-3: 142 76% 55%;    /* Emerald Green */
+    --chart-4: 45 93% 65%;     /* Golden Yellow */
+    --chart-5: 0 84% 65%;      /* Coral Red */
+    --chart-6: 24 100% 60%;    /* Sunset Orange */
+    --chart-7: 300 76% 72%;    /* Magenta Pink */
+    --chart-8: 173 80% 50%;    /* Teal Cyan */
+    --chart-9: 80 60% 60%;     /* Lime Green */
+    --chart-10: 235 85% 70%;   /* Royal Blue */
+
+    /* Premium Gradients */
+    --gradient-primary: linear-gradient(135deg, 
+      hsl(266 100% 70%) 0%, 
+      hsl(280 100% 80%) 50%, 
+      hsl(266 85% 65%) 100%);
+    
+    --gradient-secondary: linear-gradient(135deg, 
+      hsl(199 89% 60%) 0%, 
+      hsl(210 89% 70%) 50%, 
+      hsl(199 80% 55%) 100%);
+    
+    --gradient-success: linear-gradient(135deg, 
+      hsl(142 76% 55%) 0%, 
+      hsl(150 80% 65%) 50%, 
+      hsl(142 70% 50%) 100%);
+    
+    --gradient-warning: linear-gradient(135deg, 
+      hsl(45 93% 65%) 0%, 
+      hsl(50 95% 75%) 50%, 
+      hsl(45 90% 60%) 100%);
+    
+    --gradient-danger: linear-gradient(135deg, 
+      hsl(0 84% 65%) 0%, 
+      hsl(10 85% 75%) 50%, 
+      hsl(0 80% 60%) 100%);
+
+    /* Glass Morphism Effects */
+    --glass-bg: hsl(219 20% 6% / 0.8);
+    --glass-border: hsl(266 100% 70% / 0.2);
+    --glass-shadow: 0 8px 32px hsl(219 25% 2% / 0.4);
+
+    /* Professional Typography */
+    --font-family-sans: 'Satoshi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-family-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    --font-family-display: 'Space Grotesk', 'Satoshi', sans-serif;
+
+    /* Shadows & Effects */
+    --shadow-card: 0 4px 24px hsl(219 25% 2% / 0.3);
+    --shadow-lg: 0 8px 40px hsl(219 25% 2% / 0.4);
+    --shadow-xl: 0 12px 60px hsl(219 25% 2% / 0.5);
+    --shadow-glow: 0 0 30px hsl(266 100% 70% / 0.3);
+    --shadow-colored: 0 0 40px hsl(var(--dashboard-accent) / 0.4);
+
+    /* Widget Design System */
+    --widget-border-radius: 16px;
+    --widget-padding: 24px;
+    --widget-header-height: 60px;
+    --widget-backdrop-blur: 20px;
+    --tracking-tighter: -0.05em;
+    --tracking-tight: -0.025em;
+    --tracking-normal: 0em;
+    --tracking-wide: 0.025em;
+    --tracking-wider: 0.05em;
+    --tracking-widest: 0.1em;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(262, 83%, 58%), hsl(262, 83%, 68%));
+    --gradient-secondary: linear-gradient(135deg, hsl(240, 10%, 5.9%), hsl(240, 5.9%, 10%));
+    --gradient-accent: linear-gradient(135deg, hsl(199, 89%, 48%), hsl(262, 83%, 58%));
+    --gradient-success: linear-gradient(135deg, hsl(142, 76%, 36%), hsl(142, 76%, 46%));
+    --gradient-warning: linear-gradient(135deg, hsl(47, 96%, 53%), hsl(47, 96%, 63%));
+    --gradient-danger: linear-gradient(135deg, hsl(0, 84.2%, 60.2%), hsl(0, 84.2%, 70.2%));
+
+    /* Shadows */
+    --shadow-card: 0 4px 6px -1px hsl(240 10% 3.9% / 0.1), 0 2px 4px -1px hsl(240 10% 3.9% / 0.06);
+    --shadow-lg: 0 10px 15px -3px hsl(240 10% 3.9% / 0.1), 0 4px 6px -2px hsl(240 10% 3.9% / 0.05);
+    --shadow-xl: 0 20px 25px -5px hsl(240 10% 3.9% / 0.1), 0 10px 10px -5px hsl(240 10% 3.9% / 0.04);
+    --shadow-glow: 0 0 20px hsl(262 83% 58% / 0.3);
+    --shadow-colored: 0 8px 32px hsl(var(--primary) / 0.12);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    /* Widget Specific Variables */
+    --widget-border-radius: 12px;
+    --widget-padding: 1.5rem;
+    --widget-header-height: 3rem;
+    --widget-background: hsl(var(--card));
+    --widget-background-hover: hsl(var(--card) / 0.8);
+
+    /* Sidebar */
+    --sidebar-background: 240 10% 5.9%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 262 83% 58%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 15.9%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 240 5.9% 20%;
+    --sidebar-ring: 262 83% 58%;
+
+    /* Light Mode Overrides */
+    .light {
+      --background: 0 0% 100%;
+      --foreground: 240 10% 3.9%;
+      --card: 0 0% 100%;
+      --card-foreground: 240 10% 3.9%;
+      --popover: 0 0% 100%;
+      --popover-foreground: 240 10% 3.9%;
+      --primary: 262 83% 58%;
+      --primary-foreground: 0 0% 98%;
+      --secondary: 240 4.8% 95.9%;
+      --secondary-foreground: 240 5.9% 10%;
+      --muted: 240 4.8% 95.9%;
+      --muted-foreground: 240 3.8% 46.1%;
+      --accent: 240 4.8% 95.9%;
+      --accent-foreground: 240 5.9% 10%;
+      --destructive: 0 84.2% 60.2%;
+      --destructive-foreground: 0 0% 98%;
+      --border: 240 5.9% 90%;
+      --input: 240 5.9% 90%;
+      --ring: 262 83% 58%;
+      --dashboard-bg: 0 0% 100%;
+      --dashboard-panel: 0 0% 98%;
+      --sidebar-background: 0 0% 98%;
+      --sidebar-foreground: 240 10% 3.9%;
+      --sidebar-border: 240 5.9% 90%;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    background: hsl(var(--dashboard-bg));
+    color: hsl(var(--dashboard-text-primary));
+    font-family: var(--font-family-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Ensure better text rendering and spacing */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+  
+  /* Improve table readability */
+  .truncate {
+    @apply overflow-hidden whitespace-nowrap text-ellipsis;
+  }
+  
+  /* Enhanced text sizing and spacing */
+  .dashboard-card .text-sm {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  
+  .dashboard-card .text-xs {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .dashboard-card .text-2xl, .dashboard-card .text-3xl, .dashboard-card .text-4xl {
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  /* Ensure titles and headers fit properly */
+  .dashboard-card h1, .dashboard-card h2, .dashboard-card h3, 
+  .dashboard-card h4, .dashboard-card h5, .dashboard-card h6 {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* Ensure long text content wraps properly */
+  .dashboard-card p, .dashboard-card span, .dashboard-card div {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* Better flex layouts to prevent overflow */
+  .dashboard-card .flex {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .dashboard-card .flex-1 {
+    min-width: 0;
+    flex: 1 1 0%;
+    overflow: hidden;
+  }
+
+  /* Ensure card content doesn't overflow */
+  .dashboard-card .card-header,
+  .dashboard-card .card-content {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  /* Better container sizing */
+  .dashboard-card .grid {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .dashboard-card .space-y-2 > *,
+  .dashboard-card .space-y-3 > *,
+  .dashboard-card .space-y-4 > * {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  /* Enhanced truncation that preserves readability */
+  .truncate-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+    min-width: 0;
+    display: block;
+  }
+
+  /* Ensure proper flex item sizing for text containers */
+  .dashboard-card .flex-item-text {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  /* Enhance container layouts to prevent text overflow */
+  .dashboard-card .flex.items-center {
+    min-width: 0;
+  }
+
+  .dashboard-card .flex.justify-between {
+    min-width: 0;
+    gap: 0.5rem;
+  }
+
+  /* Better spacing for truncated content */
+  .dashboard-card .truncate-title + * {
+    margin-left: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  /* Responsive text scaling */
+  @media (max-width: 640px) {
+    .dashboard-card .text-3xl {
+      font-size: 1.5rem;
+    }
+    .dashboard-card .text-4xl {
+      font-size: 1.875rem;
+    }
+  }
+
+  /* Better scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--foreground) / 0.8);
+  }
+}
+
+@layer components {
+  /* Beautiful Professional Dashboard Components */
+  .dashboard-card {
+    background: hsl(var(--dashboard-panel));
+    border: 1px solid hsl(var(--dashboard-border));
+    border-radius: 12px;
+    box-shadow: 0 4px 12px hsl(var(--dashboard-shadow));
+    transition: var(--transition-smooth);
+    color: hsl(var(--dashboard-text-primary));
+    overflow: hidden; /* Ensure content stays within bounds */
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dashboard-card > * {
+    min-width: 0; /* Prevent flex children from overflowing */
+  }
+
+  .dashboard-card:hover {
+    box-shadow: 0 8px 25px hsl(var(--dashboard-shadow)), 
+                0 0 0 1px hsl(var(--dashboard-border));
+    transform: translateY(-2px);
+  }
+  
+  .dashboard-kpi-card {
+    background: linear-gradient(135deg, 
+                hsl(var(--dashboard-card)) 0%, 
+                hsl(var(--dashboard-panel)) 100%);
+    border: 1px solid hsl(var(--dashboard-border));
+    border-radius: 16px;
+    box-shadow: 0 6px 20px hsl(var(--dashboard-shadow));
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .dashboard-chart-card {
+    background: hsl(var(--dashboard-panel));
+    border: 1px solid hsl(var(--dashboard-border));
+    border-radius: 12px;
+    box-shadow: 0 4px 12px hsl(var(--dashboard-shadow));
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Animations */
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-fade-in-scale {
+    animation: fadeInScale 0.4s ease-out;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInScale {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Chart styles */
+  .chart-container {
+    @apply bg-card/50 border border-border rounded-lg p-4;
+    backdrop-filter: blur(10px);
+  }
+
+  /* Enhanced animations for automation features */
+  .glow-pulse {
+    animation: glow-pulse 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow-pulse {
+    from {
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+    }
+    to {
+      box-shadow: 0 0 40px hsl(var(--primary) / 0.6), 0 0 60px hsl(var(--primary) / 0.2);
+    }
+  }
+
+  .data-flow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .data-flow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.1), transparent);
+    animation: data-flow-animation 2s infinite;
+  }
+
+  @keyframes data-flow-animation {
+    0% {
+      left: -100%;
+    }
+    100% {
+      left: 100%;
+    }
+  }
+
+  .metric-card {
+    @apply transition-all duration-300 ease-out;
+    background: linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--card)) 100%);
+    border: 1px solid hsl(var(--border));
+  }
+
+  .metric-card:hover {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 8px 25px -8px hsl(var(--primary) / 0.3);
+  }
+
+  .processing-indicator {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .processing-indicator::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, hsl(var(--primary) / 0.1) 50%, transparent 70%);
+    animation: processing-shimmer 2s infinite;
+  }
+
+  @keyframes processing-shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Beautiful Dashboard Animations */
+  @keyframes gradient-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+      opacity: 0.5;
+    }
+    50% {
+      transform: translateY(-20px) rotate(180deg);
+      opacity: 1;
+    }
+  }
+
+  @keyframes sparkle {
+    0%, 100% {
+      opacity: 0;
+      transform: scale(0);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .hover-scale {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hover-scale:hover {
+    transform: scale(1.05);
+  }
+
+  .hover-glow:hover {
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.5);
+  }
+
+  /* Enhanced Widget Styles */
+  .widget-gradient {
+    background: linear-gradient(135deg, 
+      hsl(var(--card)) 0%, 
+      hsl(var(--card) / 0.8) 100%);
+  }
+
+  .widget-glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .widget-neon {
+    box-shadow: 
+      0 0 20px hsl(var(--primary) / 0.3),
+      inset 0 0 20px hsl(var(--primary) / 0.1);
+  }
+
+  /* Chart Enhancements */
+  .chart-container {
+    position: relative;
+  }
+
+  .chart-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+      hsl(var(--primary) / 0.05) 0%, 
+      transparent 50%, 
+      hsl(var(--secondary) / 0.05) 100%);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  /* Dashboard Grid */
+  .dashboard-grid {
+    background-image: 
+      linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Smooth transitions for all interactive elements */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-bounce {
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+    100% {
+      transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+  }
+
+  .hover-scale {
+    @apply transition-transform duration-200;
+  }
+
+  .hover-scale:hover {
+    transform: scale(1.02);
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.3s ease-out;
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  /* Professional Dashboard Grid Layout */
+  .dashboard-grid {
+    background: hsl(var(--dashboard-bg));
+    min-height: 100dvh;
+    padding: 2rem;
+  }
+  
+  .dashboard-title {
+    color: hsl(var(--dashboard-text-primary));
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-bottom: 2rem;
+    text-shadow: 0 2px 4px hsl(var(--dashboard-shadow));
+  }
+  
+  /* Enhanced KPI Cards */
+  .kpi-value {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 50%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .kpi-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: hsl(var(--dashboard-text-secondary));
+  }
+  
+  /* Premium Chart Containers */
+  .chart-professional {
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--widget-border-radius);
+    padding: var(--widget-padding);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(var(--widget-backdrop-blur));
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .chart-professional:hover {
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+    transform: translateY(-4px) scale(1.02);
+    border-color: hsl(var(--dashboard-accent) / 0.4);
+  }
+  
+  /* Glass Morphism Effects */
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1.5px solid var(--glass-border);
+    backdrop-filter: blur(var(--widget-backdrop-blur));
+    box-shadow: var(--shadow-card);
+    border-radius: var(--widget-border-radius);
+  }
+  
+  .glass-elevated {
+    background: hsl(var(--dashboard-card) / 0.9);
+    border: 1.5px solid hsl(var(--dashboard-accent) / 0.3);
+    backdrop-filter: blur(24px);
+    box-shadow: 
+      0 8px 32px hsl(var(--dashboard-shadow)),
+      0 0 40px hsl(var(--dashboard-accent) / 0.1);
+  }
+  
+  /* Premium Glow Effects */
+  .glow-accent {
+    box-shadow: 
+      0 0 30px rgba(139, 92, 246, 0.5),
+      0 0 60px rgba(139, 92, 246, 0.3),
+      var(--shadow-card);
+  }
+  
+  .glow-success {
+    box-shadow: 
+      0 0 30px rgba(16, 185, 129, 0.5),
+      0 0 60px rgba(16, 185, 129, 0.3),
+      var(--shadow-card);
+  }
+  
+  .glow-warning {
+    box-shadow: 
+      0 0 30px rgba(245, 158, 11, 0.5),
+      0 0 60px rgba(245, 158, 11, 0.3),
+      var(--shadow-card);
+  }
+  
+  /* Dashboard Widget Styles */
+  .dashboard-card {
+    @apply glass-card;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .dashboard-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: var(--shadow-xl), var(--shadow-glow);
+    border-color: rgba(139, 92, 246, 0.5);
+  }
+  
+  /* Premium Button Styles */
+  .btn-premium {
+    background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 50%, #3b82f6 100%);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 12px;
+    padding: 12px 24px;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .btn-premium:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: var(--shadow-xl), var(--shadow-glow);
+  }
+  
+  /* Chart Colors with Enhanced Visibility */
+  .recharts-wrapper .recharts-cartesian-grid line {
+    stroke: hsl(var(--dashboard-border));
+    opacity: 0.3;
+  }
+  
+  .recharts-wrapper .recharts-cartesian-axis text {
+    fill: hsl(var(--dashboard-text-secondary));
+    font-size: 12px;
+    font-weight: 500;
+  }
+  
+  .recharts-wrapper .recharts-legend-item-text {
+    color: hsl(var(--dashboard-text-primary)) !important;
+    font-weight: 500;
+  }
+  
+  .recharts-wrapper .recharts-tooltip-wrapper {
+    background: var(--glass-bg) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(20px) !important;
+    box-shadow: var(--shadow-lg) !important;
+  }
+  
+  /* Premium Animations */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: calc(var(--float-delay, 0) * 1s);
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+  }
+  
+  @keyframes glow {
+    from { box-shadow: 0 0 20px hsl(var(--dashboard-accent) / 0.2); }
+    to { box-shadow: 0 0 40px hsl(var(--dashboard-accent) / 0.6); }
+  }
+  
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  
+  /* Premium Scrollbars */
+  .dashboard-premium-canvas::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .dashboard-premium-canvas::-webkit-scrollbar-track {
+    background: hsl(var(--dashboard-bg));
+    border-radius: 4px;
+  }
+  
+  .dashboard-premium-canvas::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 50%, #3b82f6 100%);
+    border-radius: 4px;
+    border: 1px solid hsl(var(--dashboard-border));
+  }
+  
+  .dashboard-premium-canvas::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #ec4899 0%, #3b82f6 50%, #8b5cf6 100%);
+  }
+  
+  /* Dashboard Canvas for Export */
+  .dashboard-canvas {
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* Ensure widgets are visible during export */
+  [data-dashboard-canvas="true"] > div {
+    z-index: 2;
+  }
+  
+  /* Hide controls during export */
+  .html2canvas-container .widget-controls {
+    display: none !important;
+  }
+
+  /* New animations for enhanced visual effects */
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .bg-gradient-animate {
+    background-size: 200% 200%;
+    animation: gradient-shift 5s ease infinite;
+  }
+
+  .shadow-glow {
+    animation: glow-pulse 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow-pulse {
+    from { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+    to { box-shadow: 0 0 40px rgba(139, 92, 246, 0.6), 0 0 60px rgba(139, 92, 246, 0.2); }
+  }
